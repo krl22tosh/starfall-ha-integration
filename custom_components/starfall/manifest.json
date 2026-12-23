@@ -1,0 +1,15 @@
+{
+  "domain": "starfall",
+  "name": "STARFALL Command Bridge",
+  "version": "1.10.0",
+  "documentation": "https://github.com/krl22tosh/home-assistant-config/tree/main/custom_integrations/starfall",
+  "requirements": [],
+  "codeowners": [],
+  "config_flow": true,
+  "iot_class": "local_polling",
+  "dependencies": [
+    "http",
+    "frontend",
+    "panel_custom"
+  ]
+}
