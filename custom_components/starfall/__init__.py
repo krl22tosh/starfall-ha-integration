@@ -26,12 +26,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     if "token" in entry.data:
         hass.config_entries.async_update_entry(entry, data={"url": entry.data["url"]})
     coordinator = StarfallCoordinator(hass, entry)
-    # Do not let a temporarily-offline game server prevent the integration,
-    # device, and sidebar panels from loading after a Home Assistant reboot.
-    # The coordinator keeps retrying on its normal polling interval.
-    await coordinator.async_refresh()
-    if not coordinator.last_update_success:
-        _LOGGER.warning("STARFALL server is not reachable yet; loading the integration offline and retrying in the background")
+    # If the game server is down, raise ConfigEntryNotReady so Home Assistant
+    # retries setup with backoff instead of loading unavailable sensors.
+    # Services and sidebar panels register once the first refresh succeeds.
+    await coordinator.async_config_entry_first_refresh()
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, [Platform.SENSOR])
 

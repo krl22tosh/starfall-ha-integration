@@ -13,7 +13,7 @@ from .const import DOMAIN, CONF_URL
 def _schema(defaults=None):
     defaults = defaults or {}
     return vol.Schema({
-        vol.Required(CONF_URL, default=defaults.get(CONF_URL, "http://192.168.1.182:8090")): str,
+        vol.Required(CONF_URL, default=defaults.get(CONF_URL, "http://your-starfall-host:8090")): str,
     })
 
 

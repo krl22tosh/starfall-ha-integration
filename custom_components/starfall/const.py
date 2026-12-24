@@ -1,7 +1,7 @@
 DOMAIN = "starfall"
 PLATFORMS = ["sensor"]
 CONF_URL = "url"
-DEFAULT_SCAN_INTERVAL = 3
+DEFAULT_SCAN_INTERVAL = 10
 SERVICE_GM_ACTION = "gm_action"
 SERVICE_DELETE_PLAYER = "delete_player"
 SERVICE_REFRESH = "refresh"

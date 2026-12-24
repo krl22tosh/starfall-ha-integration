@@ -1,13 +1,13 @@
 # STARFALL Home Assistant Integration
 
-Integration version 1.10.0 connects Home Assistant to STARFALL using the game server URL only. No STARFALL administrator token is requested, stored, or sent.
+Integration version 1.10.1 connects Home Assistant to STARFALL using the game server URL only. No STARFALL administrator token is requested, stored, or sent.
 
 ## Installation
 
 1. Copy `custom_components/starfall` into your Home Assistant `config/custom_components/` directory.
 2. Restart Home Assistant.
 3. Open **Settings → Devices & services → Add integration** and select **STARFALL**.
-4. Enter the STARFALL server URL, for example `http://192.168.1.182:8090`.
+4. Enter the STARFALL server URL, for example `http://your-starfall-host:8090`.
 5. The integration creates the STARFALL game sensor, Game Master sidebar panel, and separate Player launcher panel.
 
 ## Turn-start notifications
